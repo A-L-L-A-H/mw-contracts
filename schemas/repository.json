@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Repository",
+  "type": "object",
+  "required": ["name", "profile", "stack"],
+  "properties": {
+    "name": {"type": "string"},
+    "profile": {"type": "string"},
+    "stack": {"type": "string"},
+    "pillar": {"type": "string"},
+    "defaultBranch": {"type": "string"}
+  },
+  "additionalProperties": false
+}
