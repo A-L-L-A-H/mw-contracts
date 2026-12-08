@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.a-l-l-a-h.local/brain-swarm/v1/workflow-event.json",
+  "title": "AuditEvent",
+  "type": "object",
+  "required": ["at", "requestId", "correlationId", "status", "detail"],
+  "properties": {
+    "at": { "type": "string", "minLength": 1 },
+    "requestId": { "type": "string", "minLength": 1 },
+    "correlationId": { "type": "string", "minLength": 1 },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CREATED", "VALIDATED", "PLANNED", "READY", "RUNNING",
+        "SELF_CHECK", "REVIEW", "VERIFY", "INTEGRATION",
+        "ACCEPTED", "DELIVERED", "FAILED", "BLOCKED",
+        "CANCELLED", "REJECTED", "REPLANNING"
+      ]
+    },
+    "detail": { "type": "string" }
+  },
+  "additionalProperties": false
+}

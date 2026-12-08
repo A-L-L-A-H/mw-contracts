@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.a-l-l-a-h.local/brain-swarm/v1/intent-envelope.json",
+  "title": "IntentEnvelope",
+  "type": "object",
+  "required": [
+    "requestId",
+    "intent",
+    "objective",
+    "context",
+    "scope",
+    "complexity",
+    "uncertainties",
+    "requestedCapabilities",
+    "deliverables",
+    "acceptanceCriteria",
+    "verificationPlan",
+    "needsClarification"
+  ],
+  "properties": {
+    "requestId": { "type": "string", "minLength": 1 },
+    "intent": { "type": "string", "enum": ["chat", "planning", "task", "hybrid", "needs_clarification"] },
+    "objective": { "type": "string" },
+    "context": {
+      "type": "object",
+      "required": ["workspace", "repositories"],
+      "properties": {
+        "workspace": { "type": "string", "minLength": 1 },
+        "repositories": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "required": ["paths", "excludedPaths"],
+      "properties": {
+        "paths": { "type": "array", "items": { "type": "string" } },
+        "excludedPaths": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "complexity": { "type": "string", "enum": ["simple", "standard", "complex"] },
+    "uncertainties": { "type": "array", "items": { "type": "string" } },
+    "requestedCapabilities": { "type": "array", "items": { "type": "string" } },
+    "deliverables": { "type": "array", "items": { "type": "string" } },
+    "acceptanceCriteria": { "type": "array", "items": { "type": "string" } },
+    "verificationPlan": { "type": "array", "items": { "type": "string" } },
+    "needsClarification": { "type": "boolean" }
+  },
+  "additionalProperties": false
+}

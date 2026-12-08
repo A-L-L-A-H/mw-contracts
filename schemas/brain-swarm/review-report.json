@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.a-l-l-a-h.local/brain-swarm/v1/review-report.json",
+  "title": "ReviewReport",
+  "type": "object",
+  "required": ["decision", "findings"],
+  "properties": {
+    "decision": { "type": "string", "enum": ["PASS", "REQUEST_CHANGES", "REPLAN", "BLOCKED", "REJECT"] },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "expected", "actual"],
+        "properties": {
+          "id": { "type": "string" },
+          "severity": { "type": "string", "enum": ["critical", "major", "minor"] },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

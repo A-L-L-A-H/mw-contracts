@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.a-l-l-a-h.local/brain-swarm/v1/agent-result.json",
+  "title": "ExecutionResult",
+  "type": "object",
+  "required": ["requestId", "intent", "status", "deliverable", "audit", "review", "verification", "contextSources"],
+  "properties": {
+    "requestId": { "type": "string", "minLength": 1 },
+    "intent": { "type": "string", "enum": ["chat", "planning", "task", "hybrid", "needs_clarification"] },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CREATED", "VALIDATED", "PLANNED", "READY", "RUNNING",
+        "SELF_CHECK", "REVIEW", "VERIFY", "INTEGRATION",
+        "ACCEPTED", "DELIVERED", "FAILED", "BLOCKED",
+        "CANCELLED", "REJECTED", "REPLANNING"
+      ]
+    },
+    "deliverable": { "type": "string" },
+    "audit": { "type": "array", "items": { "$ref": "workflow-event.json" } },
+    "review": { "$ref": "review-report.json" },
+    "verification": { "$ref": "verification-report.json" },
+    "contextSources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "trust"],
+        "properties": {
+          "source": { "type": "string" },
+          "trust": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

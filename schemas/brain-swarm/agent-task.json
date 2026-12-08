@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://contracts.a-l-l-a-h.local/brain-swarm/v1/agent-task.json",
+  "title": "AgentTask",
+  "type": "object",
+  "required": ["id", "dependencies", "status", "attempts"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "dependencies": { "type": "array", "items": { "type": "string" } },
+    "writeScope": { "type": "array", "items": { "type": "string" } },
+    "status": {
+      "type": "string",
+      "enum": [
+        "CREATED", "VALIDATED", "PLANNED", "READY", "RUNNING",
+        "SELF_CHECK", "REVIEW", "VERIFY", "INTEGRATION",
+        "ACCEPTED", "DELIVERED", "FAILED", "BLOCKED",
+        "CANCELLED", "REJECTED", "REPLANNING"
+      ]
+    },
+    "attempts": { "type": "integer", "minimum": 0 }
+  },
+  "additionalProperties": false
+}
